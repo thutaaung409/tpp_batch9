@@ -29,6 +29,7 @@
                             <th>Address</th>
                             <th>Gender</th>
                             <th>Status</th>
+                            <th>User Image</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -48,10 +49,18 @@
                                         <span class="badge bg-danger">Inactive</span>
                                     @endif
                                 </td>
+
+                                <td><img src="{{ asset('userImages/' . $user->image)}}" alt="{{ $user->image}}" style="width: 100px; height:auto" /></td>
+
                                 <td>
-                                    <button class="btn btn-sm btn-outline-secondary" disabled>
-                                        <i class="bi bi-eye"></i> View
-                                    </button>
+                                     <a href="{{ route('users.show', $user->id) }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye"></i> View</a>
+
+                                    <a href="{{ route('users.edit', $user->id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
+
+                                    <form action="{{ route('users.delete', $user->id) }}"method="POST"style="display:inline-block;">
+                                        @csrf
+                                            <button type="submit" class="ms-2 btn btn-outline-danger btn-sm">Delete</button>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach
