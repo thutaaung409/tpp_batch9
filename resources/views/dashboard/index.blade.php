@@ -125,7 +125,7 @@
                             @foreach($stats['recent_products'] as $product)
                                 <div class="list-group-item px-0 border-bottom">
                                     <div class="d-flex justify-content-between align-items-start">
-                                        <div class="flex-grow-1">
+                                        <div class="grow">
                                             <h6 class="mb-1">{{ $product->name }}</h6>
                                             <small class="text-muted">
                                                 Category: {{ $product->category ? $product->category->name : 'N/A' }}
@@ -163,7 +163,7 @@
                             @foreach($stats['recent_users'] as $user)
                                 <div class="list-group-item px-0 border-bottom">
                                     <div class="d-flex justify-content-between align-items-start">
-                                        <div class="flex-grow-1">
+                                        <div class="grow">
                                             <h6 class="mb-1">{{ $user->name }}</h6>
                                             <small class="text-muted">
                                                 {{ $user->email }}
