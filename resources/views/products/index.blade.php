@@ -42,9 +42,11 @@
                 <h1>Product Lists</h1>
                 <p>Manage your products</p>
             </div>
+            @can('productCreate')
             <a href="{{ route('products.create') }}" class="btn btn-success">
                 <i class="bi bi-plus-circle"></i> Create Product
             </a>
+            @endcan
         </div>
     </div>
 
@@ -80,14 +82,20 @@
                                     ${{ number_format($data['price'], 2) }}
                                 </div>
                                 <div class="mt-auto d-flex gap-2">
-                                    <a href="{{ route('products.edit', ['id' => $data->id]) }}"
+                                    @can('productEdit')
+                                        <a href="{{ route('products.edit', ['id' => $data->id]) }}"
                                         class="btn btn-outline-secondary btn-sm flex-fill">Edit</a>
+                                    @endcan
                                     <form action="{{ route('products.delete', $data->id) }}" method="POST" class="flex-fill">
                                         @csrf
+
+                                        @can('productDelete')
                                         <button type="submit" class="btn btn-outline-danger btn-sm w-100"
                                                 onclick="return confirm('Are you sure you want to delete this product?')">
                                             Delete
                                         </button>
+                                        @endcan
+
                                     </form>
                                 </div>
                             </div>

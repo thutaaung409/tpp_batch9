@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use App\Http\Controllers\Auth\AuthController;
 
 class AuthController extends Controller
 {
@@ -15,10 +16,15 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         if (Auth::check()) {
+            if (Auth::user()->hasRole("Client"))
+            {
+                return redirect()->route('products.index');
+            }
             return redirect()->route('dashboard.index');
         }
         return view('auth.login');
     }
+
 
     /**
      * Handle login request
@@ -35,6 +41,10 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
+             if (Auth::user()->hasRole("Client"))
+            {
+                return redirect()->intended(route('products.index'));
+            }
             return redirect()->intended(route('dashboard.index'));
         }
 
